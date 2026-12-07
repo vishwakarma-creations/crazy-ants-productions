@@ -178,6 +178,51 @@
     .modal-layer.is-open {
       opacity: 1; visibility: visible; pointer-events: auto !important;
     }
+
+    /* ==========================================================================
+       2. 2.39:1 PREMIUM THEATRICAL STUDIO IDENT (PANAVISION / A24 AESTHETIC)
+       ========================================================================== */
+    #cap-cinema-intro {
+      position: fixed; inset: 0; z-index: 9990;
+      background: #030305;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; overflow: hidden;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+    #cap-cinema-intro.is-dismissed {
+      opacity: 0; visibility: hidden; pointer-events: none !important;
+    }
+    @keyframes crestMaterialize {
+      0% { opacity: 0; transform: scale(0.92); filter: blur(14px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+    @keyframes titleTrackCondense {
+      0% { opacity: 0; letter-spacing: 0.48em; transform: translateY(10px); filter: blur(8px); }
+      100% { opacity: 1; letter-spacing: 0.20em; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes metallicSheen {
+      0% { background-position: -220% 0; }
+      100% { background-position: 220% 0; }
+    }
+    @keyframes subtleBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .intro-crest-enter {
+      animation: crestMaterialize 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .intro-title-enter {
+      animation: titleTrackCondense 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+    }
+    .gold-foil-text {
+      background: linear-gradient(110deg, #F6F5F0 25%, #F5B82E 48%, #FFFFFF 52%, #E08A40 60%, #F6F5F0 80%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: metallicSheen 3.8s ease-in-out infinite;
+    }
+    .crest-breath { animation: subtleBreath 5s ease-in-out infinite; }
   </style>
 </head>
 
@@ -185,25 +230,119 @@
   <div id="reel-wipe" aria-hidden="true"></div>
 
   <!-- ========================================================================
+       THEATRICAL 2.39:1 CINEMATIC STUDIO IDENT (CRAZY ANTS PRODUCTIONS)
+       ======================================================================== -->
+  <div id="cap-cinema-intro" role="dialog" aria-label="Crazy Ants Productions Theatrical Studio Ident">
+    <!-- Retina Canvas: Volumetric Projector Light, Golden Pheromone Filaments & 3D Cinema Aperture -->
+    <canvas id="cap-intro-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
+    <!-- Whisper-Subtle Monochrome Filmography Breathing Backdrop -->
+    <img id="cap-intro-flash-img" src="https://img.youtube.com/vi/_TsghhNlKsc/maxresdefault.jpg" alt=""
+         class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 pointer-events-none z-[1] grayscale contrast-125 brightness-75 scale-105" />
+    <!-- Optical Vignette -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_22%,rgba(3,3,5,0.94)_100%)] pointer-events-none z-[3]"></div>
+
+    <!-- Top 2.39:1 Anamorphic Letterbox Bar -->
+    <div class="relative z-20 h-14 sm:h-16 px-5 sm:px-10 bg-black/92 border-b border-white/[0.08] flex items-center justify-between text-white">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#F5B82E] animate-pulse"></span>
+        <span class="font-reel text-[10px] sm:text-[11px] uppercase tracking-[0.30em] text-zinc-400">CRAZY ANTS PRODUCTIONS // STUDIO IDENT</span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="btn-intro-sound" type="button" class="px-3 py-1 rounded-full border border-white/20 text-[10px] sm:text-xs font-reel uppercase tracking-wider text-zinc-300 hover:bg-white/10 transition">Sound: Off</button>
+        <button id="btn-intro-pause" type="button" class="px-3 py-1 rounded-full border border-white/20 text-[10px] sm:text-xs font-reel uppercase tracking-wider text-zinc-300 hover:bg-white/10 transition">Pause</button>
+        <button id="btn-intro-skip" type="button" class="px-3.5 py-1 rounded-full bg-[#F5B82E] text-[#08080A] text-[10px] sm:text-xs font-bold uppercase tracking-wider hover:bg-white transition">Enter Studio &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Center Theatrical Monolith & Typography Reveal -->
+    <div class="relative z-10 my-auto flex flex-col items-center justify-center text-center px-6 pointer-events-none select-none">
+      <!-- Whisper Kicker -->
+      <p id="intro-kicker" class="font-reel text-[10px] sm:text-xs uppercase tracking-[0.42em] text-[#F5B82E]/85 opacity-0 transition-opacity duration-700 mb-6">
+        A HYDERABAD CONTENT-FIRST STUDIO
+      </p>
+
+      <!-- Sculptural Faceted Emblem & Brushed-Gold Wordmark -->
+      <div id="intro-logo-stage" class="opacity-0 flex flex-col items-center gap-6">
+        <div class="relative flex items-center justify-center crest-breath">
+          <div class="absolute -inset-8 rounded-full bg-[#F5B82E]/15 blur-3xl"></div>
+          <!-- Architectural Geometric Crazy Ants Crest (Obsidian & Brushed Gold) -->
+          <div id="intro-default-crest" class="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#07070A]/90 border border-[#F5B82E]/55 shadow-[0_0_80px_rgba(245,184,46,0.22)] flex items-center justify-center backdrop-blur-md">
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="capGoldGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF2CC"/>
+                  <stop offset="45%" stop-color="#F5B82E"/>
+                  <stop offset="100%" stop-color="#FF4D1C"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Precision Aperture Ring -->
+              <circle cx="32" cy="32" r="27" stroke="url(#capGoldGrad)" stroke-width="1" opacity="0.55"/>
+              <!-- Sculptural Geometric Ant Silhouette (Faceted Diamond-Form) -->
+              <path d="M32 14 L36.5 21 L32 25.5 L27.5 21 Z" fill="url(#capGoldGrad)"/>
+              <path d="M32 27.5 L35.5 32.5 L32 37 L28.5 32.5 Z" fill="#F6F5F0"/>
+              <path d="M32 39 L39 46.5 L32 54 L25 46.5 Z" fill="url(#capGoldGrad)"/>
+              <!-- Architectural Antennae & Precision Legs (Minimalist Linework) -->
+              <path d="M29.5 17.5 L23 11.5 L17 12.5 M34.5 17.5 L41 11.5 L47 12.5" stroke="#F5B82E" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M28.5 30 L17 26 L12 29 M35.5 30 L47 26 L52 29" stroke="#F6F5F0" stroke-opacity="0.85" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M28 34.5 L15 38 L11 44 M36 34.5 L49 38 L53 44" stroke="#F6F5F0" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M27.5 42.5 L17 49 L14 55 M36.5 42.5 L47 49 L50 55" stroke="#F5B82E" stroke-opacity="0.8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h2 id="intro-main-title" class="font-cinema font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[0.20em] gold-foil-text drop-shadow-2xl">
+            CRAZY ANTS
+          </h2>
+          <div class="flex items-center justify-center gap-4">
+            <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#F5B82E]/80"></span>
+            <span class="font-reel text-[11px] sm:text-xs uppercase tracking-[0.46em] text-zinc-300 font-medium">PRODUCTIONS</span>
+            <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#F5B82E]/80"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poetic Manifesto & Filmography Line -->
+      <p id="intro-tagline" class="font-serif-cut italic text-xl sm:text-2xl text-zinc-300/90 opacity-0 transition-opacity duration-700 mt-6">
+        Small in ego. Relentless in storytelling.
+      </p>
+      <p id="intro-slate-line" class="font-reel text-[10px] uppercase tracking-[0.32em] text-[#F5B82E]/75 opacity-0 transition-opacity duration-700 mt-2.5">
+        Evvarikee Cheppoddu &nbsp;&middot;&nbsp; Pekamedalu &nbsp;&middot;&nbsp; Maya Lady
+      </p>
+      <p class="font-reel text-[9.5px] uppercase tracking-[0.28em] text-zinc-600 mt-8">
+        Click anywhere to enter
+      </p>
+    </div>
+
+    <!-- Bottom 2.39:1 Letterbox Bar -->
+    <div class="relative z-20 h-14 px-5 sm:px-10 bg-black/92 border-t border-white/[0.08] flex items-center justify-between gap-4 text-white">
+      <span id="intro-timecode" class="font-reel text-[11px] text-[#F5B82E]/90 shrink-0">00:00 / 00:08</span>
+      <div class="flex-1 max-w-xl h-[2px] rounded-full bg-white/10 overflow-hidden">
+        <div id="intro-progress" class="h-full bg-gradient-to-r from-[#FF4D1C] via-[#F5B82E] to-white w-0"></div>
+      </div>
+      <span class="hidden sm:inline font-reel text-[10px] uppercase tracking-[0.26em] text-zinc-500">PANAVISION 2.39:1 · 24 FPS</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
        FIXED STUDIO HEADER
        ======================================================================== -->
   <header id="site-header">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[76px] flex items-center justify-between gap-3">
-      <!-- Custom Stylized Crazy Ants Film Crest -->
+      <!-- Official Architectural Brand Lockup -->
       <button type="button" data-page="home" class="flex items-center gap-3 text-left shrink-0 group">
-        <div class="w-11 h-11 rounded-2xl bg-[#FF4D1C] text-white flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105">
-          <!-- Minimalist Geometric Ant + Film Frame Emblem -->
-          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="16" cy="9" r="3.2" fill="currentColor"/>
-            <circle cx="16" cy="16.5" r="2.6" fill="currentColor"/>
-            <ellipse cx="16" cy="24" rx="3.8" ry="4.5" fill="currentColor"/>
-            <path d="M13 6L10 3M19 6L22 3"/>
-            <path d="M13 15L6 13M19 15L26 13M13 18L6 20M19 18L26 20M13 22L7 27M19 22L25 27"/>
+        <div class="relative w-11 h-11 rounded-full bg-[#09090D] border border-[#F5B82E]/60 text-white flex items-center justify-center shadow-lg overflow-hidden transition-transform duration-300 group-hover:scale-105">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="27" stroke="#F5B82E" stroke-width="1.4" opacity="0.5"/>
+            <path d="M32 14 L36.5 21 L32 25.5 L27.5 21 Z" fill="#F5B82E"/>
+            <path d="M32 27.5 L35.5 32.5 L32 37 L28.5 32.5 Z" fill="#F6F5F0"/>
+            <path d="M32 39 L39 46.5 L32 54 L25 46.5 Z" fill="#FF4D1C"/>
+            <path d="M29.5 17.5 L22 11 M34.5 17.5 L42 11 M28.5 30 L14 27 M35.5 30 L50 27 M28 35 L13 42 M36 35 L51 42 M27.5 43 L16 53 M36.5 43 L48 53" stroke="#F5B82E" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="font-cinema font-extrabold text-base sm:text-lg tracking-tight c-fg">CRAZY ANTS</div>
-          <div class="font-reel text-[9px] uppercase tracking-[0.26em] c-vermilion font-bold">PRODUCTIONS · HYDERABAD</div>
+          <div class="font-cinema font-extrabold text-base sm:text-lg tracking-tight c-fg">CRAZY <span class="c-vermilion">ANTS</span></div>
+          <div class="font-reel text-[9px] uppercase tracking-[0.26em] c-amber font-bold">PRODUCTIONS · HYDERABAD</div>
         </div>
       </button>
 
@@ -271,11 +410,11 @@
               <button id="btn-hero-trailer" type="button" class="px-7 py-3.5 rounded-full bg-[#FF4D1C] text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#08080A] transition shadow-xl flex items-center gap-2">
                 <span>&#9654; Watch Official Trailer</span>
               </button>
+              <button id="btn-replay-intro" type="button" class="px-6 py-3.5 rounded-full bg-white/10 border border-[#F5B82E]/50 text-[#F5B82E] font-reel font-bold text-xs uppercase tracking-wider hover:bg-[#F5B82E] hover:text-[#08080A] transition">
+                &#9654; Studio Logo Intro
+              </button>
               <button type="button" data-page="films" class="px-6 py-3.5 rounded-full bg-white/10 border border-white/25 text-white font-bold text-xs uppercase tracking-widest hover:bg-white/20 transition">
                 Explore Full Film Slate
-              </button>
-              <button type="button" data-page="pitch" class="px-6 py-3.5 rounded-full border border-[#F5B82E]/50 text-[#F5B82E] font-reel font-bold text-xs uppercase tracking-wider hover:bg-[#F5B82E] hover:text-[#08080A] transition">
-                Submit a Script
               </button>
             </div>
           </div>
@@ -390,11 +529,11 @@
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
       <div class="flex flex-wrap items-end justify-between gap-4 pb-6 c-border-b">
         <div>
-          <p class="font-reel text-[11px] uppercase tracking-[0.24em] c-vermilion font-bold">Official YouTube Archive · 11M+ Combined Views</p>
+          <p class="font-reel text-[11px] uppercase tracking-[0.24em] c-vermilion font-bold">Official YouTube Archive · 11.4M+ Combined Views</p>
           <h2 class="font-cinema font-extrabold text-3xl sm:text-5xl c-fg mt-1">The Screening Room</h2>
         </div>
         <div class="inline-flex flex-wrap p-1 rounded-full c-border c-soft text-xs font-bold gap-1">
-          <button type="button" data-vfilm="All" class="vid-filter-btn px-3.5 py-1.5 rounded-full bg-[#FF4D1C] text-white">All (8)</button>
+          <button type="button" data-vfilm="All" class="vid-filter-btn px-3.5 py-1.5 rounded-full bg-[#FF4D1C] text-white">All (9)</button>
           <button type="button" data-vfilm="Maya Lady" class="vid-filter-btn px-3.5 py-1.5 rounded-full c-muted hover:c-fg">Maya Lady</button>
           <button type="button" data-vfilm="Pekamedalu" class="vid-filter-btn px-3.5 py-1.5 rounded-full c-muted hover:c-fg">Pekamedalu</button>
           <button type="button" data-vfilm="Evvarikee Cheppoddu" class="vid-filter-btn px-3.5 py-1.5 rounded-full c-muted hover:c-fg">Evvarikee Cheppoddu</button>
@@ -427,11 +566,16 @@
               </div>
             </div>
             <p class="text-sm sm:text-base c-muted leading-relaxed">
-              Widely recognized by Telugu audiences for impactful roles in blockbusters like <strong>Mirchi</strong> and <strong>Baahubali</strong>, Rakesh Varre transitioned into a bold lead actor and independent producer with <strong>Evvarikee Cheppoddu (2019)</strong>, <strong>Jithender Reddy</strong>, <strong>Pekamedalu (2024)</strong>, and <strong>Maya Lady (2026)</strong>.
+              Trained in Acting, Filmmaking &amp; Writing at the <strong>New York Film Academy (2016)</strong> and widely recognized for impactful roles in <strong>Mirchi</strong>, <strong>Baahubali 2 (Sethupathi)</strong>, and <strong>Goodachari</strong>, Rakesh Varre established <strong>Crazy Ants Productions in 2017</strong> before making his lead &amp; producer debut with <strong>Evvarikee Cheppoddu (2019)</strong>, followed by <strong>Pekamedalu (2024)</strong> and <strong>Maya Lady (2026)</strong>.
             </p>
             <p class="text-sm sm:text-base c-muted leading-relaxed">
-              Under <strong>Crazy Ants Productions</strong>, his stated mission is to champion fresh scripts, back debut filmmakers (like Basava Shanker, Neelagiri Mamilla, and Prasankar), and deliver honest, content-driven Telugu cinema that resonates equally in theatres and global OTT platforms.
+              Under <strong>Crazy Ants Productions</strong>, his core team is bound by a shared passion to implement newer ideas that create an impact in entertainment — backing debut directors (Basava Shanker, Neelagiri Mamilla, Prasankar) and honest Telugu cinema.
             </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-4 c-border-t font-reel text-xs">
+            <div class="p-3 rounded-xl c-soft"><div class="c-amber font-bold text-base">2017</div><div class="c-muted text-[10px]">Studio Founded</div></div>
+            <div class="p-3 rounded-xl c-soft"><div class="c-vermilion font-bold text-base">NYFA</div><div class="c-muted text-[10px]">Filmmaking Alumni</div></div>
+            <div class="p-3 rounded-xl c-soft"><div class="c-fg font-bold text-base">3 Debuts</div><div class="c-muted text-[10px]">Directors Backed</div></div>
           </div>
           <div class="grid grid-cols-3 gap-3 pt-4 c-border-t font-reel text-xs">
             <div class="p-3 rounded-xl c-soft"><div class="c-amber font-bold text-base">2019</div><div class="c-muted text-[10px]">Lead &amp; Prod Debut</div></div>
@@ -560,8 +704,8 @@
             <div class="pt-2 flex flex-wrap gap-2">
               <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEc5TPgCRyzsRpP7-a3tdDTQ" target="_blank" rel="noopener noreferrer"
                  class="px-5 py-2.5 rounded-full bg-[#FF4D1C] text-white text-xs font-bold">Open Studio in Google Maps &nearr;</a>
-              <a href="https://www.youtube.com/results?search_query=Crazy+Ants+Productions" target="_blank" rel="noopener noreferrer"
-                 class="px-5 py-2.5 rounded-full c-border c-soft text-xs font-bold c-fg hover:border-[#FF4D1C]">YouTube Channel &nearr;</a>
+              <a href="https://www.youtube.com/@CrazyAntsProductions" target="_blank" rel="noopener noreferrer"
+                 class="px-5 py-2.5 rounded-full c-border c-soft text-xs font-bold c-fg hover:border-[#FF4D1C]">@CrazyAntsProductions &nearr;</a>
             </div>
           </div>
 
@@ -662,6 +806,432 @@
        ======================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      /* 0. PREMIUM 2.39:1 PANAVISION STUDIO IDENT (GOLDEN LIGHT-FILAMENTS & 3D APERTURE) */
+      const introOverlay = document.getElementById('cap-cinema-intro');
+      const introCanvas = document.getElementById('cap-intro-canvas');
+      const introFlashImg = document.getElementById('cap-intro-flash-img');
+      const introKicker = document.getElementById('intro-kicker');
+      const introLogoStage = document.getElementById('intro-logo-stage');
+      const introMainTitle = document.getElementById('intro-main-title');
+      const introTagline = document.getElementById('intro-tagline');
+      const introSlateLine = document.getElementById('intro-slate-line');
+      const introProgress = document.getElementById('intro-progress');
+      const introTimecode = document.getElementById('intro-timecode');
+      const btnIntroSound = document.getElementById('btn-intro-sound');
+      const btnIntroPause = document.getElementById('btn-intro-pause');
+
+      let introRunning = true;
+      let introPaused = false;
+      let introSoundOn = false;
+      let introElapsed = 0;
+      let introLastTs = 0;
+      let introAudioCtx = null;
+      let introMasterGain = null;
+      let logoLocked = false;
+      let flashIdx = -1;
+      const INTRO_DUR = 8500;
+
+      const flashStills = [
+        'https://img.youtube.com/vi/nRiBXtKXFU4/hqdefault.jpg',
+        'https://img.youtube.com/vi/1G82G4Hw2EU/hqdefault.jpg',
+        'https://img.youtube.com/vi/_TsghhNlKsc/hqdefault.jpg'
+      ];
+
+      // 120 luminous kinetic light-bearers ("the collective") weaving along 6 golden Bezier filaments
+      const filaments = Array.from({ length: 6 }, (_, i) => {
+        const ang = (i / 6) * Math.PI * 2 + 0.35;
+        return {
+          ang,
+          ctrlAngleOffset: (i % 2 === 0 ? 0.55 : -0.55),
+          hue: i % 2 === 0 ? '#F5B82E' : '#FF4D1C'
+        };
+      });
+
+      const collectiveSparks = Array.from({ length: 120 }, (_, i) => ({
+        filIdx: i % filaments.length,
+        delay: (i / 120) * 0.34,
+        speed: 0.28 + (i % 5) * 0.035,
+        size: 1.0 + (i % 4) * 0.55,
+        orbitRad: 0.14 + (i % 6) * 0.022,
+        orbitAng: (i / 120) * Math.PI * 2,
+        gold: i % 3 !== 0
+      }));
+
+      // Atmospheric cinema dust motes in shallow depth of field
+      const dustMotes = Array.from({ length: 48 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00008,
+        vy: -(0.00004 + Math.random() * 0.00012),
+        r: 0.7 + Math.random() * 1.9,
+        alpha: 0.12 + Math.random() * 0.28
+      }));
+
+      function evalCubic(p0, p1, p2, p3, t) {
+        const u = 1 - t;
+        return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
+      }
+
+      // Draw Panavision-style optical horizontal anamorphic lens flare
+      function drawAnamorphicFlare(ctx, cx, cy, w, intensity) {
+        if (intensity <= 0.01) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+
+        // Primary horizontal golden-white anamorphic streak
+        const streakW = w * (0.45 + intensity * 0.55);
+        const grad = ctx.createLinearGradient(cx - streakW * 0.5, cy, cx + streakW * 0.5, cy);
+        grad.addColorStop(0, 'rgba(255, 77, 28, 0)');
+        grad.addColorStop(0.25, `rgba(245, 184, 46, ${intensity * 0.28})`);
+        grad.addColorStop(0.5, `rgba(255, 248, 225, ${intensity * 0.85})`);
+        grad.addColorStop(0.75, `rgba(245, 184, 46, ${intensity * 0.28})`);
+        grad.addColorStop(1, 'rgba(255, 77, 28, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(cx - streakW * 0.5, cy - 1.5, streakW, 3);
+
+        // Soft warm optical bloom halo
+        const bloom = ctx.createRadialGradient(cx, cy, 4, cx, cy, 170 * intensity + 40);
+        bloom.addColorStop(0, `rgba(255, 244, 214, ${intensity * 0.45})`);
+        bloom.addColorStop(0.35, `rgba(245, 184, 46, ${intensity * 0.18})`);
+        bloom.addColorStop(1, 'rgba(255, 77, 28, 0)');
+        ctx.fillStyle = bloom;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 170 * intensity + 40, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Draw rotating 3D-tilted architectural cinema aperture (precision shutter blades + sprocket ticks)
+      function drawCinemaAperture(ctx, cx, cy, radius, rotation, buildP, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.globalAlpha = alpha;
+
+        // Outer fine hairlines
+        ctx.strokeStyle = 'rgba(245, 184, 46, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * buildP);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 1.16, 0, Math.PI * 2 * buildP);
+        ctx.stroke();
+
+        // 36 Precision 35mm Sprocket Ticks rotating slowly
+        ctx.save();
+        ctx.rotate(rotation * 0.5);
+        const ticks = Math.floor(36 * buildP);
+        for (let i = 0; i < ticks; i++) {
+          const a = (i / 36) * Math.PI * 2;
+          const isMajor = i % 3 === 0;
+          const r1 = radius * (isMajor ? 1.03 : 1.05);
+          const r2 = radius * (isMajor ? 1.12 : 1.09);
+          ctx.strokeStyle = isMajor ? 'rgba(245, 184, 46, 0.55)' : 'rgba(255, 255, 255, 0.18)';
+          ctx.lineWidth = isMajor ? 1.3 : 0.8;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+          ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 12 Iris Shutter Blades gently breathing
+        ctx.save();
+        ctx.rotate(-rotation * 0.35);
+        const blades = Math.floor(12 * buildP);
+        ctx.strokeStyle = 'rgba(245, 184, 46, 0.18)';
+        ctx.lineWidth = 0.9;
+        for (let i = 0; i < blades; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          const x1 = Math.cos(a) * (radius * 0.62);
+          const y1 = Math.sin(a) * (radius * 0.62);
+          const x2 = Math.cos(a + 0.68) * radius;
+          const y2 = Math.sin(a + 0.68) * radius;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function playIntroCinemaScore() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!introAudioCtx && AC) {
+            introAudioCtx = new AC();
+            introMasterGain = introAudioCtx.createGain();
+            introMasterGain.gain.setValueAtTime(0.85, introAudioCtx.currentTime);
+            introMasterGain.connect(introAudioCtx.destination);
+          }
+          if (!introAudioCtx || !introMasterGain) return;
+          if (introAudioCtx.state === 'suspended') introAudioCtx.resume();
+
+          const now = introAudioCtx.currentTime;
+          // Deep analog cinema sub-swell (D1 -> A1)
+          const sub = introAudioCtx.createOscillator();
+          const subG = introAudioCtx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(48.99, now);
+          sub.frequency.exponentialRampToValueAtTime(73.42, now + 2.8);
+          subG.gain.setValueAtTime(0.0001, now);
+          subG.gain.linearRampToValueAtTime(0.18, now + 2.0);
+          subG.gain.exponentialRampToValueAtTime(0.0001, now + 7.8);
+          sub.connect(subG).connect(introMasterGain);
+          sub.start(now);
+          sub.stop(now + 8.0);
+
+          // Warm A24-style resonant brass/string bloom chord (D minor 9 -> D add9)
+          [146.83, 220.00, 293.66, 329.63, 440.00, 587.33].forEach((freq, i) => {
+            const osc = introAudioCtx.createOscillator();
+            const flt = introAudioCtx.createBiquadFilter();
+            const g = introAudioCtx.createGain();
+            osc.type = i < 2 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, now + 2.1);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(320, now + 2.1);
+            flt.frequency.exponentialRampToValueAtTime(2200, now + 3.8);
+            flt.frequency.exponentialRampToValueAtTime(640, now + 7.6);
+            g.gain.setValueAtTime(0.0001, now + 2.1);
+            g.gain.linearRampToValueAtTime(0.032, now + 2.65);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 7.8);
+            osc.connect(flt).connect(g).connect(introMasterGain);
+            osc.start(now + 2.1);
+            osc.stop(now + 8.0);
+          });
+        } catch (_) {}
+      }
+
+      function dismissIntro() {
+        if (!introRunning) return;
+        introRunning = false;
+        if (introAudioCtx && introMasterGain) {
+          const now = introAudioCtx.currentTime;
+          introMasterGain.gain.cancelScheduledValues(now);
+          introMasterGain.gain.setValueAtTime(introMasterGain.gain.value, now);
+          introMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+        }
+        introOverlay?.classList.add('is-dismissed');
+        animateKpis();
+      }
+
+      function replayIntro() {
+        introElapsed = 0;
+        introLastTs = 0;
+        logoLocked = false;
+        flashIdx = -1;
+        introPaused = false;
+        introRunning = true;
+        if (btnIntroPause) btnIntroPause.textContent = 'Pause';
+        if (introKicker) introKicker.style.opacity = '0';
+        if (introTagline) introTagline.style.opacity = '0';
+        if (introSlateLine) introSlateLine.style.opacity = '0';
+        if (introLogoStage) {
+          introLogoStage.style.opacity = '0';
+          introLogoStage.classList.remove('intro-crest-enter');
+        }
+        if (introMainTitle) introMainTitle.classList.remove('intro-title-enter');
+        if (introFlashImg) introFlashImg.style.opacity = '0';
+        introOverlay?.classList.remove('is-dismissed');
+        if (introSoundOn) playIntroCinemaScore();
+        requestAnimationFrame(drawIntroFrame);
+      }
+
+      function drawIntroFrame(ts) {
+        if (!introRunning) return;
+        if (!introLastTs) introLastTs = ts;
+        const dt = introPaused ? 0 : Math.min(50, ts - introLastTs);
+        introLastTs = ts;
+        introElapsed += dt;
+
+        const p = Math.min(1, introElapsed / INTRO_DUR);
+        if (introProgress) introProgress.style.width = `${(p * 100).toFixed(1)}%`;
+        if (introTimecode) introTimecode.textContent = `00:0${Math.min(8, Math.floor(introElapsed / 1000))} / 00:08`;
+
+        // Stately Theatrical Choreography
+        if (p > 0.12 && introKicker) introKicker.style.opacity = '1';
+        if (p > 0.27 && !logoLocked) {
+          logoLocked = true;
+          if (introLogoStage) {
+            introLogoStage.style.opacity = '1';
+            introLogoStage.classList.add('intro-crest-enter');
+          }
+          if (introMainTitle) introMainTitle.classList.add('intro-title-enter');
+        }
+        if (p > 0.48 && introTagline) introTagline.style.opacity = '1';
+        if (p > 0.56 && introSlateLine) introSlateLine.style.opacity = '1';
+
+        if (p > 0.58 && p < 0.88 && introFlashImg) {
+          const idx = Math.floor(((p - 0.58) / 0.30) * flashStills.length) % flashStills.length;
+          if (idx !== flashIdx) {
+            flashIdx = idx;
+            introFlashImg.src = flashStills[idx];
+          }
+          introFlashImg.style.opacity = '0.16';
+        } else if (introFlashImg) {
+          introFlashImg.style.opacity = '0';
+        }
+
+        // Retina-Sharp Cinema Canvas Rendering
+        if (introCanvas) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          if (introCanvas.width !== Math.floor(w * dpr) || introCanvas.height !== Math.floor(h * dpr)) {
+            introCanvas.width = Math.floor(w * dpr);
+            introCanvas.height = Math.floor(h * dpr);
+          }
+          const ctx = introCanvas.getContext('2d');
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+
+            const cx = w * 0.5;
+            const cy = h * 0.44;
+            const minDim = Math.min(w, h);
+            const apertureR = minDim * 0.21;
+
+            // 1. Diagonal Volumetric 35mm Projector Light Shaft
+            ctx.save();
+            const shaftAlpha = p < 0.30 ? (p / 0.30) * 0.14 : 0.14 * (1 - (p - 0.30) * 0.4);
+            const shaft = ctx.createLinearGradient(0, 0, cx + minDim * 0.35, cy + minDim * 0.35);
+            shaft.addColorStop(0, `rgba(245, 184, 46, ${shaftAlpha})`);
+            shaft.addColorStop(0.55, `rgba(255, 77, 28, ${shaftAlpha * 0.35})`);
+            shaft.addColorStop(1, 'rgba(3, 3, 5, 0)');
+            ctx.fillStyle = shaft;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(w * 0.42, 0);
+            ctx.lineTo(w, h * 0.82);
+            ctx.lineTo(w * 0.22, h);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // 2. Curved Golden Pheromone Filaments (Abstract "Collective" Architecture)
+            const filBuild = Math.min(1, p / 0.38);
+            const filFade = p > 0.45 ? Math.max(0.18, 1 - (p - 0.45) * 1.4) : 1;
+            filaments.forEach((f) => {
+              const startR = Math.max(w, h) * 0.65;
+              const sx = cx + Math.cos(f.ang) * startR;
+              const sy = cy + Math.sin(f.ang) * startR;
+              const c1x = cx + Math.cos(f.ang + f.ctrlAngleOffset) * (startR * 0.52);
+              const c1y = cy + Math.sin(f.ang + f.ctrlAngleOffset) * (startR * 0.52);
+              const c2x = cx + Math.cos(f.ang - f.ctrlAngleOffset * 0.6) * (apertureR * 1.45);
+              const c2y = cy + Math.sin(f.ang - f.ctrlAngleOffset * 0.6) * (apertureR * 1.45);
+              const ex = cx + Math.cos(f.ang) * apertureR;
+              const ey = cy + Math.sin(f.ang) * apertureR;
+
+              ctx.save();
+              ctx.strokeStyle = f.hue === '#F5B82E'
+                ? `rgba(245, 184, 46, ${0.14 * filFade})`
+                : `rgba(255, 77, 28, ${0.10 * filFade})`;
+              ctx.lineWidth = 0.85;
+              ctx.beginPath();
+              ctx.moveTo(sx, sy);
+              const segs = Math.max(2, Math.floor(28 * filBuild));
+              for (let s = 1; s <= segs; s++) {
+                const t = (s / 28);
+                ctx.lineTo(evalCubic(sx, c1x, c2x, ex, t), evalCubic(sy, c1y, c2y, ey, t));
+              }
+              ctx.stroke();
+              ctx.restore();
+            });
+
+            // 3. 120 Luminous Collective Light-Bearers Streaming Into the Aperture
+            collectiveSparks.forEach((sp) => {
+              const f = filaments[sp.filIdx];
+              const localP = Math.max(0, (p - sp.delay) / sp.speed);
+              let px, py, sparkAlpha;
+
+              if (localP < 1) {
+                const ease = 1 - Math.pow(1 - localP, 3);
+                const startR = Math.max(w, h) * 0.65;
+                const sx = cx + Math.cos(f.ang) * startR;
+                const sy = cy + Math.sin(f.ang) * startR;
+                const c1x = cx + Math.cos(f.ang + f.ctrlAngleOffset) * (startR * 0.52);
+                const c1y = cy + Math.sin(f.ang + f.ctrlAngleOffset) * (startR * 0.52);
+                const c2x = cx + Math.cos(f.ang - f.ctrlAngleOffset * 0.6) * (apertureR * 1.45);
+                const c2y = cy + Math.sin(f.ang - f.ctrlAngleOffset * 0.6) * (apertureR * 1.45);
+                const ex = cx + Math.cos(f.ang) * apertureR;
+                const ey = cy + Math.sin(f.ang) * apertureR;
+                px = evalCubic(sx, c1x, c2x, ex, ease);
+                py = evalCubic(sy, c1y, c2y, ey, ease);
+                sparkAlpha = Math.min(1, localP * 3) * 0.92;
+              } else {
+                // Orbit gracefully as precision light-points along the forged aperture ring
+                const post = localP - 1;
+                const a = sp.orbitAng + post * 1.15;
+                const r = apertureR * (0.98 + (sp.orbitRad - 0.14) * 1.4);
+                px = cx + Math.cos(a) * r;
+                py = cy + Math.sin(a) * r;
+                sparkAlpha = Math.max(0.15, 0.72 - post * 0.25);
+              }
+
+              ctx.save();
+              ctx.globalAlpha = sparkAlpha;
+              ctx.fillStyle = sp.gold ? '#F5B82E' : '#FF6B3D';
+              ctx.shadowColor = sp.gold ? 'rgba(245, 184, 46, 0.85)' : 'rgba(255, 77, 28, 0.85)';
+              ctx.shadowBlur = 8;
+              ctx.beginPath();
+              ctx.arc(px, py, sp.size, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            });
+
+            // 4. Precision 3D Cinema Aperture Rings & Iris Blades
+            const apBuild = Math.max(0, Math.min(1, (p - 0.10) / 0.28));
+            if (apBuild > 0) {
+              drawCinemaAperture(ctx, cx, cy, apertureR, p * 1.4, apBuild, Math.min(1, apBuild * 1.2));
+            }
+
+            // 5. Panavision Optical Anamorphic Flare peaking at Logo Lock-In (p ≈ 0.30)
+            const flareDist = Math.abs(p - 0.31);
+            const flareIntensity = Math.max(0, 1 - flareDist / 0.11);
+            drawAnamorphicFlare(ctx, cx, cy, w, Math.pow(flareIntensity, 1.5));
+
+            // 6. Floating Atmospheric Cinema Dust Motes
+            dustMotes.forEach((m) => {
+              if (!introPaused) {
+                m.x = (m.x + m.vx * dt + 1) % 1;
+                m.y = (m.y + m.vy * dt + 1) % 1;
+              }
+              ctx.fillStyle = `rgba(255, 244, 218, ${m.alpha})`;
+              ctx.beginPath();
+              ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+        }
+
+        if (p >= 1) dismissIntro();
+        else requestAnimationFrame(drawIntroFrame);
+      }
+
+      btnIntroSound?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        introSoundOn = !introSoundOn;
+        btnIntroSound.textContent = introSoundOn ? 'Sound: On' : 'Sound: Off';
+        if (introSoundOn) playIntroCinemaScore();
+      });
+      btnIntroPause?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        introPaused = !introPaused;
+        btnIntroPause.textContent = introPaused ? 'Resume' : 'Pause';
+      });
+      document.getElementById('btn-intro-skip')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismissIntro();
+      });
+      introOverlay?.addEventListener('click', dismissIntro);
+      document.getElementById('btn-replay-intro')?.addEventListener('click', replayIntro);
+      requestAnimationFrame(drawIntroFrame);
+
       /* 1. VERIFIED FILM SLATE & OFFICIAL YOUTUBE ARCHIVE */
       const films = [
         {
@@ -739,6 +1309,7 @@
         { id: '1CtD183UCDI', film: 'Maya Lady', tag: 'Fun Promo · 124K+ Views', channel: 'Crazy Ants Productions', title: 'Maya Lady — Producer vs Actor Special Promo' },
         { id: '1G82G4Hw2EU', film: 'Pekamedalu', tag: 'Official Trailer · 2.72M+ Views', channel: 'Sony Music South', title: 'Pekamedalu — Official Trailer | Vinoth Kishan, Anoosha Krishna' },
         { id: 'GiyVj08lvFk', film: 'Pekamedalu', tag: 'Official Teaser · 2.14M+ Views', channel: 'Sony Music South', title: 'Pekamedalu — Official Teaser | Crazy Ants Productions' },
+        { id: '_TgTRe3V3iE', film: 'Pekamedalu', tag: 'Motion Poster · 390K+ Views', channel: 'Sony Music South', title: 'Pekamedalu — Official Motion Poster | Crazy Ants Productions' },
         { id: 'nRiBXtKXFU4', film: 'Evvarikee Cheppoddu', tag: '4K Trailer · 1.18M+ Views', channel: 'Aditya Music', title: 'Evvarikee Cheppoddu — 4K Theatrical Trailer' },
         { id: 'SLESLcPHlFU', film: 'Evvarikee Cheppoddu', tag: 'Full Jukebox', channel: 'Aditya Music', title: 'Evvarikee Cheppoddu — Full Songs Jukebox | Sankar Sharma' }
       ];
