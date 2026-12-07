@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crazy Ants Productions | Content-First Telugu Film Studio — Hyderabad</title>
+  <meta name="description" content="Crazy Ants Productions LLP, Hyderabad — Founded by Actor-Producer Rakesh Varre. Makers of Evvarikee Cheppoddu (Netflix), Pekamedalu (IMDb 8.4 · Prime Video), and Maya Lady (Nov 2026)." />
+  <meta name="theme-color" content="#09090B" />
+
+  <!-- Avant-Garde Cinema Typography: Syne + Instrument Serif + Space Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Structured Data (MotionPicture / ProductionCompany Schema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Crazy Ants Productions LLP",
+    "alternateName": "Crazy Ants Productions",
+    "description": "Independent content-first Telugu film production house in Hyderabad founded by Actor-Producer Rakesh Varre.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rakesh Varre"
+    },
+    "telephone": "+91-9866443800",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "624, Sagar Society, Aurora Colony, Sri Nagar Colony, Banjara Hills",
+      "addressLocality": "Hyderabad",
+      "addressRegion": "Telangana",
+      "postalCode": "500034",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. A24-INSPIRED CINEMA DESIGN TOKENS (CINEMA NOIR & SCRIPT IVORY)
+       ========================================================================== */
+    :root {
+      --bg-page: #08080A;
+      --bg-card: #121216;
+      --bg-soft: #1B1B22;
+      --fg-main: #F6F5F0;
+      --fg-muted: #9E9EA9;
+      --brand-vermilion: #FF4D1C;
+      --brand-amber: #F5B82E;
+      --border-film: rgba(255, 255, 255, 0.11);
+      --glass-nav: rgba(8, 8, 10, 0.86);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #F5F2EB;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EAE5DA;
+      --fg-main: #121215;
+      --fg-muted: #585864;
+      --brand-vermilion: #E03C10;
+      --brand-amber: #B87B0A;
+      --border-film: rgba(18, 18, 21, 0.12);
+      --glass-nav: rgba(245, 242, 235, 0.88);
+    }
+
+    html {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--fg-main);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--fg-main);
+      padding-top: 76px;
+      padding-bottom: 44px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .font-cinema { font-family: 'Syne', sans-serif; }
+    .font-serif-cut { font-family: 'Instrument Serif', Georgia, serif; }
+    .font-reel { font-family: 'JetBrains Mono', monospace; }
+
+    .c-bg { background-color: var(--bg-page); }
+    .c-card { background-color: var(--bg-card); }
+    .c-soft { background-color: var(--bg-soft); }
+    .c-fg { color: var(--fg-main); }
+    .c-muted { color: var(--fg-muted); }
+    .c-vermilion { color: var(--brand-vermilion); }
+    .c-amber { color: var(--brand-amber); }
+    .c-border { border: 1px solid var(--border-film); }
+    .c-border-b { border-bottom: 1px solid var(--border-film); }
+    .c-border-t { border-top: 1px solid var(--border-film); }
+
+    /* Fixed Studio Header */
+    #site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9000;
+      background-color: var(--glass-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-film);
+    }
+
+    /* Film Reel Wipe Transition */
+    #reel-wipe {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9995;
+      background: linear-gradient(90deg, #FF4D1C, #F5B82E, #FFFFFF);
+      transform: scaleX(0); opacity: 0; pointer-events: none;
+    }
+    @keyframes reelWipeAnim {
+      0% { transform: scaleX(0); transform-origin: left; opacity: 1; }
+      55% { transform: scaleX(1); transform-origin: left; opacity: 1; }
+      100% { transform: scaleX(1); transform-origin: right; opacity: 0; }
+    }
+    #reel-wipe.is-wiping { animation: reelWipeAnim 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Gliding Nav Pill */
+    #primary-nav { position: relative; }
+    #nav-pill {
+      position: absolute; top: 50%; left: 0; height: 34px; border-radius: 9999px;
+      background: rgba(255, 77, 28, 0.16);
+      border: 1px solid rgba(255, 77, 28, 0.35);
+      transform: translate3d(0, -50%, 0); pointer-events: none; z-index: 0; opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.32s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.2s ease;
+    }
+    .nav-tab {
+      position: relative; z-index: 1;
+      padding: 0.45rem 0.9rem; border-radius: 9999px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--fg-muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .nav-tab:hover { color: var(--fg-main); transform: translateY(-1px); }
+    .nav-tab.is-active { color: var(--brand-vermilion); font-weight: 700; }
+
+    /* Instant 6-Page SPA Views */
+    @keyframes cutEnter {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .page-view { display: none; }
+    .page-view.view-active {
+      display: block;
+      animation: cutEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Subtle Film Grain & Ken Burns Hero */
+    @keyframes slowPush {
+      0% { transform: scale(1.02); }
+      50% { transform: scale(1.10); }
+      100% { transform: scale(1.02); }
+    }
+    .cinema-push { animation: slowPush 18s ease-in-out infinite; will-change: transform; }
+
+    @keyframes tickerRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track { display: flex; width: max-content; animation: tickerRun 32s linear infinite; }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+
+    .hover-cut {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+    .hover-cut:hover { transform: translateY(-5px); border-color: rgba(255, 77, 28, 0.55); }
+
+    /* Non-Blocking Modal Layer */
+    .modal-layer {
+      position: fixed; inset: 0; z-index: 9500;
+      opacity: 0; visibility: hidden; pointer-events: none !important;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .modal-layer.is-open {
+      opacity: 1; visibility: visible; pointer-events: auto !important;
+    }
+  </style>
+</head>
+
+<body class="selection:bg-[#FF4D1C] selection:text-white">
+  <div id="reel-wipe" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       FIXED STUDIO HEADER
+       ======================================================================== -->
+  <header id="site-header">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[76px] flex items-center justify-between gap-3">
+      <!-- Custom Stylized Crazy Ants Film Crest -->
+      <button type="button" data-page="home" class="flex items-center gap-3 text-left shrink-0 group">
+        <div class="w-11 h-11 rounded-2xl bg-[#FF4D1C] text-white flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105">
+          <!-- Minimalist Geometric Ant + Film Frame Emblem -->
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="16" cy="9" r="3.2" fill="currentColor"/>
+            <circle cx="16" cy="16.5" r="2.6" fill="currentColor"/>
+            <ellipse cx="16" cy="24" rx="3.8" ry="4.5" fill="currentColor"/>
+            <path d="M13 6L10 3M19 6L22 3"/>
+            <path d="M13 15L6 13M19 15L26 13M13 18L6 20M19 18L26 20M13 22L7 27M19 22L25 27"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-cinema font-extrabold text-base sm:text-lg tracking-tight c-fg">CRAZY ANTS</div>
+          <div class="font-reel text-[9px] uppercase tracking-[0.26em] c-vermilion font-bold">PRODUCTIONS · HYDERABAD</div>
+        </div>
+      </button>
+
+      <!-- 6-Page Instant Navigation -->
+      <nav id="primary-nav" aria-label="Primary Navigation" class="hidden xl:flex items-center gap-0.5">
+        <span id="nav-pill" aria-hidden="true"></span>
+        <button type="button" data-page="home" class="nav-tab is-active">Studio</button>
+        <button type="button" data-page="films" class="nav-tab">Films Slate</button>
+        <button type="button" data-page="screening" class="nav-tab">Screening Room</button>
+        <button type="button" data-page="founder" class="nav-tab">Founder &amp; Craft</button>
+        <button type="button" data-page="pitch" class="nav-tab">Pitch &amp; Casting</button>
+        <button type="button" data-page="contact" class="nav-tab">Contact</button>
+      </nav>
+
+      <!-- Right Studio Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-theme" type="button" class="px-3 py-1.5 rounded-full c-border c-card text-[11px] font-reel font-semibold c-fg hover:border-[#FF4D1C] transition">
+          <span id="theme-lbl">Script Ivory</span>
+        </button>
+        <button type="button" data-page="pitch" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-[#FF4D1C] text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition shadow-md">
+          Pitch Script &rarr;
+        </button>
+        <button id="btn-mobile-menu" type="button" class="xl:hidden px-3 py-1.5 rounded-full c-border c-card text-xs font-bold c-fg">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PAGE 1: STUDIO HOME (WIDESCREEN FILM SHOWREEL HERO + KPI STRIP + MANIFESTO)
+       ======================================================================== -->
+  <main id="page-home" data-page-view="home" class="page-view view-active">
+    <section class="relative overflow-hidden bg-[#060608] text-white min-h-[78vh] flex flex-col justify-between">
+      <!-- Dynamic Full-Bleed Official YouTube Still Backdrop -->
+      <div class="absolute inset-0 overflow-hidden">
+        <img id="hero-still" src="https://img.youtube.com/vi/_TsghhNlKsc/maxresdefault.jpg"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/_TsghhNlKsc/hqdefault.jpg';"
+             alt="Maya Lady — Crazy Ants Productions"
+             class="w-full h-full object-cover opacity-40 transition-opacity duration-700 cinema-push" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#060608] via-[#060608]/80 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#060608] via-transparent to-[#060608]/60"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20 space-y-12 my-auto">
+        <div class="grid lg:grid-cols-12 gap-10 items-end">
+          <!-- Left Feature Spotlight -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#FF4D1C]/50 backdrop-blur font-reel text-[10.5px] uppercase tracking-[0.22em] text-[#F5B82E]">
+              <span class="w-2 h-2 rounded-full bg-[#FF4D1C] animate-ping"></span>
+              <span id="hero-kicker">LATEST THEATRICAL RELEASE · NOV 13, 2026</span>
+            </div>
+
+            <h1 id="hero-title" class="font-cinema font-extrabold text-5xl sm:text-6xl xl:text-[76px] leading-[0.98] tracking-tight">
+              MAYA LADY
+            </h1>
+
+            <p id="hero-tagline" class="font-serif-cut italic text-2xl sm:text-3xl text-[#F5B82E]">
+              A Unique &amp; Twisted Love Story — Starring Rakesh Varre &amp; Madhumita Sarcar
+            </p>
+
+            <p id="hero-synopsis" class="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
+              Directed by Prasankar with soulful music by Vishal Chandrashekhar and cinematography by Yedhu Radhakrishnan. Produced under Crazy Ants Productions and presented by V. D. Jagan Mohan Rao.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button id="btn-hero-trailer" type="button" class="px-7 py-3.5 rounded-full bg-[#FF4D1C] text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#08080A] transition shadow-xl flex items-center gap-2">
+                <span>&#9654; Watch Official Trailer</span>
+              </button>
+              <button type="button" data-page="films" class="px-6 py-3.5 rounded-full bg-white/10 border border-white/25 text-white font-bold text-xs uppercase tracking-widest hover:bg-white/20 transition">
+                Explore Full Film Slate
+              </button>
+              <button type="button" data-page="pitch" class="px-6 py-3.5 rounded-full border border-[#F5B82E]/50 text-[#F5B82E] font-reel font-bold text-xs uppercase tracking-wider hover:bg-[#F5B82E] hover:text-[#08080A] transition">
+                Submit a Script
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 3-Film Reel Selector -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between font-reel text-[10px] uppercase tracking-widest text-zinc-400">
+              <span>SELECT FEATURE REEL</span>
+              <span id="hero-reel-count" class="text-[#F5B82E]">01 / 03</span>
+            </div>
+            <div id="hero-reel-selector" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Studio Box-Office, OTT & Viewership Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-white/15">
+          <div class="p-4 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div class="font-cinema font-extrabold text-3xl text-[#FF4D1C]"><span class="kpi-num" data-target="11" data-dec="0">0</span>M+</div>
+            <div class="font-reel text-[10.5px] uppercase tracking-wider text-zinc-400 mt-1">Official Trailer &amp; Teaser Views</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div class="font-cinema font-extrabold text-3xl text-[#F5B82E]"><span class="kpi-num" data-target="8.4" data-dec="1">0</span> / 10</div>
+            <div class="font-reel text-[10.5px] uppercase tracking-wider text-zinc-400 mt-1">Pekamedalu IMDb Acclaim</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div class="font-cinema font-extrabold text-3xl text-white">3 Films</div>
+            <div class="font-reel text-[10.5px] uppercase tracking-wider text-zinc-400 mt-1">Theatrical &amp; OTT Catalogue</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div class="font-cinema font-extrabold text-3xl text-emerald-400">4.7 &#9733;</div>
+            <div class="font-reel text-[10.5px] uppercase tracking-wider text-zinc-400 mt-1">Hyderabad Studio Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Cinema Credits Ticker -->
+      <div class="relative z-10 border-t border-white/10 bg-black/80 py-2.5 overflow-hidden ticker-wrap">
+        <div class="ticker-track font-reel text-[11px] uppercase tracking-[0.22em] text-zinc-400 flex items-center gap-10">
+          <span>&#9670; MAYA LADY (2026) — 4.26M+ TRAILER VIEWS · SONY MUSIC SOUTH</span>
+          <span>&#9670; PEKAMEDALU (2024) — IMDb 8.4/10 · STREAMING ON PRIME VIDEO &amp; JIOTV</span>
+          <span>&#9670; EVVARIKEE CHEPPODDU (2019) — NDTV TOP 15 TELUGU GEMS ON NETFLIX</span>
+          <span>&#9670; FOUNDED BY ACTOR-PRODUCER RAKESH VARRE · BANJARA HILLS, HYDERABAD</span>
+          <span>&#9670; CRAZY ANTS PRODUCTIONS LLP &amp; CRAZY ANTS STUDIO LLP</span>
+          <span>&#9670; MAYA LADY (2026) — 4.26M+ TRAILER VIEWS · SONY MUSIC SOUTH</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Manifesto & OTT Partners Strip -->
+    <section class="py-16 lg:py-20 c-border-b">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <p class="font-reel text-[11px] uppercase tracking-[0.24em] c-vermilion font-bold">The Crazy Ants Ethos</p>
+          <h2 class="font-cinema font-extrabold text-3xl sm:text-5xl c-fg leading-[1.08]">
+            Small in ego. <span class="font-serif-cut italic font-normal c-amber">Relentless</span> in storytelling.
+          </h2>
+          <p class="text-sm sm:text-base c-muted leading-relaxed">
+            Just like ants that move mountains together, <strong>Crazy Ants Productions</strong> champions original voices, debut directors, and root-level Telugu stories that break formulaic moulds — from social satire (<em>Evvarikee Cheppoddu</em>) and gritty heartland realism (<em>Pekamedalu</em>) to twisted romantic drama (<em>Maya Lady</em>).
+          </p>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 font-reel text-xs">
+          <div class="p-5 rounded-2xl c-card c-border space-y-1">
+            <div class="text-[10px] c-muted uppercase">Streaming Partner</div>
+            <div class="font-cinema font-bold text-lg text-[#E50914]">NETFLIX</div>
+            <div class="text-[11px] c-muted">Evvarikee Cheppoddu</div>
+          </div>
+          <div class="p-5 rounded-2xl c-card c-border space-y-1">
+            <div class="text-[10px] c-muted uppercase">Streaming Partner</div>
+            <div class="font-cinema font-bold text-lg text-[#00A8E1]">PRIME VIDEO</div>
+            <div class="text-[11px] c-muted">Pekamedalu (IMDb 8.4)</div>
+          </div>
+          <div class="p-5 rounded-2xl c-card c-border space-y-1">
+            <div class="text-[10px] c-muted uppercase">Music Partner</div>
+            <div class="font-cinema font-bold text-lg c-fg">SONY MUSIC</div>
+            <div class="text-[11px] c-muted">Pekamedalu &amp; Maya Lady</div>
+          </div>
+          <div class="p-5 rounded-2xl c-card c-border space-y-1">
+            <div class="text-[10px] c-muted uppercase">Music Partner</div>
+            <div class="font-cinema font-bold text-lg c-amber">ADITYA MUSIC</div>
+            <div class="text-[11px] c-muted">Evvarikee Cheppoddu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 2: FILMS SLATE (COMPLETE VERIFIED FILMOGRAPHY + DOSSIER DRAWER)
+       ======================================================================== -->
+  <section id="page-films" data-page-view="films" class="page-view min-h-[82vh] py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-6 c-border-b">
+        <div>
+          <p class="font-reel text-[11px] uppercase tracking-[0.24em] c-vermilion font-bold">Verified Feature Filmography (2019–2026)</p>
+          <h2 class="font-cinema font-extrabold text-3xl sm:text-5xl c-fg mt-1">Our Films Slate</h2>
+        </div>
+        <div class="inline-flex p-1 rounded-full c-border c-soft text-xs font-bold gap-1">
+          <button type="button" data-fcat="All" class="film-filter-btn px-4 py-1.5 rounded-full bg-[#FF4D1C] text-white">All Films (3)</button>
+          <button type="button" data-fcat="2026" class="film-filter-btn px-4 py-1.5 rounded-full c-muted hover:c-fg">2026 Latest</button>
+          <button type="button" data-fcat="OTT" class="film-filter-btn px-4 py-1.5 rounded-full c-muted hover:c-fg">Netflix &amp; Prime Hits</button>
+        </div>
+      </div>
+
+      <div id="films-grid" class="grid lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 3: SCREENING ROOM (8 OFFICIAL YOUTUBE TRAILERS, TEASERS & JUKEBOX)
+       ======================================================================== -->
+  <section id="page-screening" data-page-view="screening" class="page-view min-h-[82vh] py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-6 c-border-b">
+        <div>
+          <p class="font-reel text-[11px] uppercase tracking-[0.24em] c-vermilion font-bold">Official YouTube Archive · 11M+ Combined Views</p>
+          <h2 class="font-cinema font-extrabold text-3xl sm:text-5xl c-fg mt-1">The Screening Room</h2>
+        </div>
+        <div class="inline-flex flex-wrap p-1 rounded-full c-border c-soft text-xs font-bold gap-1">
+          <button type="button" data-vfilm="All" class="vid-filter-btn px-3.5 py-1.5 rounded-full bg-[#FF4D1C] text-white">All (8)</button>
+          <button type="button" data-vfilm="Maya Lady" class="vid-filter-btn px-3.5 py-1.5 rounded-full c-muted hover:c-fg">Maya Lady</button>
+          <button type="button" data-vfilm="Pekamedalu" class="vid-filter-btn px-3.5 py-1.5 rounded-full c-muted hover:c-fg">Pekamedalu</button>
+          <button type="button" data-vfilm="Evvarikee Cheppoddu" class="vid-filter-btn px-3.5 py-1.5 rounded-full c-muted hover:c-fg">Evvarikee Cheppoddu</button>
+        </div>
+      </div>
+
+      <div id="screening-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 4: FOUNDER, LEADERSHIP & STUDIO CRAFT
+       ======================================================================== -->
+  <section id="page-founder" data-page-view="founder" class="page-view min-h-[82vh] py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+      <div class="pb-6 c-border-b">
+        <p class="font-reel text-[11px] uppercase tracking-[0.24em] c-vermilion font-bold">Leadership &amp; Creative Ecosystem</p>
+        <h2 class="font-cinema font-extrabold text-3xl sm:text-5xl c-fg mt-1">Behind Crazy Ants Productions</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Rakesh Varre Spotlight -->
+        <article class="lg:col-span-7 p-7 sm:p-9 rounded-3xl c-card c-border space-y-5 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF4D1C] to-[#F5B82E] text-white font-cinema font-extrabold text-2xl flex items-center justify-center shadow-lg shrink-0">RV</div>
+              <div>
+                <p class="font-reel text-[10px] uppercase tracking-[0.22em] c-vermilion font-bold">Founder · Actor · Producer</p>
+                <h3 class="font-cinema font-extrabold text-2xl sm:text-3xl c-fg">Rakesh Varre</h3>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base c-muted leading-relaxed">
+              Widely recognized by Telugu audiences for impactful roles in blockbusters like <strong>Mirchi</strong> and <strong>Baahubali</strong>, Rakesh Varre transitioned into a bold lead actor and independent producer with <strong>Evvarikee Cheppoddu (2019)</strong>, <strong>Jithender Reddy</strong>, <strong>Pekamedalu (2024)</strong>, and <strong>Maya Lady (2026)</strong>.
+            </p>
+            <p class="text-sm sm:text-base c-muted leading-relaxed">
+              Under <strong>Crazy Ants Productions</strong>, his stated mission is to champion fresh scripts, back debut filmmakers (like Basava Shanker, Neelagiri Mamilla, and Prasankar), and deliver honest, content-driven Telugu cinema that resonates equally in theatres and global OTT platforms.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-4 c-border-t font-reel text-xs">
+            <div class="p-3 rounded-xl c-soft"><div class="c-amber font-bold text-base">2019</div><div class="c-muted text-[10px]">Lead &amp; Prod Debut</div></div>
+            <div class="p-3 rounded-xl c-soft"><div class="c-vermilion font-bold text-base">3 Debuts</div><div class="c-muted text-[10px]">Directors Backed</div></div>
+            <div class="p-3 rounded-xl c-soft"><div class="c-fg font-bold text-base">Hyderabad</div><div class="c-muted text-[10px]">Banjara Hills HQ</div></div>
+          </div>
+        </article>
+
+        <!-- Studio Structure & Leadership Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-6 rounded-3xl c-card c-border space-y-2">
+            <span class="font-reel text-[10px] uppercase tracking-widest c-amber font-bold">Designated Partner</span>
+            <h4 class="font-cinema font-bold text-xl c-fg">Anoosha Bora</h4>
+            <p class="text-xs c-muted leading-relaxed">Designated Partner of Crazy Ants Productions LLP, guiding studio governance, production planning, and strategic partnerships.</p>
+          </div>
+          <div class="p-6 rounded-3xl c-card c-border space-y-2">
+            <span class="font-reel text-[10px] uppercase tracking-widest c-vermilion font-bold">Presented By</span>
+            <h4 class="font-cinema font-bold text-xl c-fg">V. D. Jagan Mohan Rao</h4>
+            <p class="text-xs c-muted leading-relaxed">Patron presenter of Crazy Ants Productions' theatrical slate including the 2026 release <em>Maya Lady</em>.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-gradient-to-br from-[#1B1B22] to-[#121216] text-white border border-white/10 space-y-2">
+            <span class="font-reel text-[10px] uppercase tracking-widest text-[#F5B82E] font-bold">Corporate Entities · ROC Hyderabad</span>
+            <h4 class="font-cinema font-bold text-lg">Crazy Ants Productions LLP &amp; Crazy Ants Studio LLP</h4>
+            <p class="font-reel text-[11px] text-zinc-400">LLPIN: ABA-7690 (Inc. Feb 2022) &middot; Sister Studio: ACX-9344 · Active</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 5: PITCH & CASTING (SCRIPT SUBMISSIONS & TALENT DESK)
+       ======================================================================== -->
+  <section id="page-pitch" data-page-view="pitch" class="page-view min-h-[82vh] py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-6 c-border-b">
+        <div>
+          <p class="font-reel text-[11px] uppercase tracking-[0.24em] c-vermilion font-bold">Backing New Voices in Telugu Cinema</p>
+          <h2 class="font-cinema font-extrabold text-3xl sm:text-5xl c-fg mt-1">Script Pitch &amp; Casting Desk</h2>
+        </div>
+        <div class="inline-flex p-1 rounded-full c-border c-soft text-xs font-bold gap-1">
+          <button type="button" data-ptab="script" class="pitch-tab-btn px-4 py-2 rounded-full bg-[#FF4D1C] text-white">01 · Pitch a Script</button>
+          <button type="button" data-ptab="casting" class="pitch-tab-btn px-4 py-2 rounded-full c-muted hover:c-fg">02 · Acting / Crew Audition</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-6 rounded-3xl c-card c-border space-y-3">
+            <h3 class="font-cinema font-bold text-2xl c-fg">What We Look For</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm c-muted leading-relaxed">
+              <li><strong class="c-fg">01 · Rooted Originality:</strong> Stories with sharp social observation, emotional honesty, or an unexpected genre twist.</li>
+              <li><strong class="c-fg">02 · Debut-Friendly:</strong> We actively back first-time writers, directors, cinematographers, and composers.</li>
+              <li><strong class="c-fg">03 · Theatrical + OTT Appeal:</strong> Tightly structured 115–135 min screenplays built for big-screen buzz and long streaming legs.</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-3xl c-soft c-border font-reel text-[11px] c-muted leading-relaxed">
+            <strong class="c-amber">IP &amp; Confidentiality Notice:</strong> Please register your script with the Telugu Cine Writers Association (TCWA) or SWA before sharing full screenplays. Submit only your logline &amp; synopsis here.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl c-card c-border shadow-xl">
+          <!-- Tab 1: Script Pitch -->
+          <form id="form-script" data-ppanel="script" class="pitch-panel grid sm:grid-cols-2 gap-4">
+            <input type="text" required placeholder="Writer / Director Full Name *" class="px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]" />
+            <input type="tel" required placeholder="Phone / WhatsApp (+91) *" class="px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]" />
+            <input type="text" required placeholder="Working Title of Project *" class="px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]" />
+            <select class="px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none">
+              <option>Social Satire / Comedy-Drama</option>
+              <option>Twisted Romance / Family Drama</option>
+              <option>Thriller / Mystery</option>
+              <option>Slice-of-Life / Heartland</option>
+              <option>Web Series / OTT Original</option>
+            </select>
+            <input type="text" placeholder="TCWA / SWA Registration No. (Optional)" class="sm:col-span-2 px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]" />
+            <textarea rows="4" required placeholder="One-paragraph Logline &amp; Core Hook *" class="sm:col-span-2 px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]"></textarea>
+            <button type="submit" class="sm:col-span-2 py-3.5 rounded-full bg-[#FF4D1C] text-white font-bold text-xs uppercase tracking-widest hover:opacity-90 transition">
+              Submit Script Pitch to Story Desk &rarr;
+            </button>
+          </form>
+
+          <!-- Tab 2: Casting / Crew -->
+          <form id="form-casting" data-ppanel="casting" class="pitch-panel hidden grid sm:grid-cols-2 gap-4">
+            <input type="text" required placeholder="Artist / Technician Name *" class="px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]" />
+            <input type="tel" required placeholder="Phone / WhatsApp (+91) *" class="px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]" />
+            <select class="px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none">
+              <option>Actor / Actress (Lead &amp; Character)</option>
+              <option>Assistant Director (AD)</option>
+              <option>Cinematographer / DOP</option>
+              <option>Editor / Colorist / Sound</option>
+              <option>Production Designer / Art</option>
+            </select>
+            <input type="url" required placeholder="Showreel / Portfolio / Instagram URL *" class="px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]" />
+            <textarea rows="3" placeholder="Brief Bio, Languages Spoken &amp; Prior Credits..." class="sm:col-span-2 px-4 py-3 rounded-xl c-border c-bg text-sm c-fg outline-none focus:border-[#FF4D1C]"></textarea>
+            <button type="submit" class="sm:col-span-2 py-3.5 rounded-full bg-[#F5B82E] text-[#08080A] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition">
+              Register with Crazy Ants Casting &rarr;
+            </button>
+          </form>
+
+          <div id="pitch-feedback" class="hidden mt-5 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-400 font-semibold"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 6: CONTACT & HYDERABAD STUDIO LOCATION
+       ======================================================================== -->
+  <section id="page-contact" data-page-view="contact" class="page-view min-h-[82vh] py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+      <div class="pb-6 c-border-b">
+        <p class="font-reel text-[11px] uppercase tracking-[0.24em] c-vermilion font-bold">Hyderabad Film Studio Offices</p>
+        <h2 class="font-cinema font-extrabold text-3xl sm:text-5xl c-fg mt-1">Contact Crazy Ants Productions</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="p-6 rounded-3xl c-card c-border space-y-3">
+            <span class="px-3 py-1 rounded-full bg-[#FF4D1C]/15 c-vermilion font-reel text-[10px] font-bold">STUDIO OFFICE · BANJARA HILLS / SRI NAGAR COLONY</span>
+            <h3 class="font-cinema font-bold text-2xl c-fg">Crazy Ants Productions</h3>
+            <p class="text-sm c-muted">624, Sagar Society, Aurora Colony, Sri Nagar Colony, Banjara Hills, Hyderabad, Telangana 500034</p>
+            <div class="pt-2 space-y-1 font-reel text-xs">
+              <div>Phone: <a href="tel:+919866443800" class="c-amber font-bold hover:underline">+91 98664 43800</a></div>
+              <div>Hours: <span class="c-muted">Mon – Sun · 9:30 AM – 6:30 PM IST</span></div>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEc5TPgCRyzsRpP7-a3tdDTQ" target="_blank" rel="noopener noreferrer"
+                 class="px-5 py-2.5 rounded-full bg-[#FF4D1C] text-white text-xs font-bold">Open Studio in Google Maps &nearr;</a>
+              <a href="https://www.youtube.com/results?search_query=Crazy+Ants+Productions" target="_blank" rel="noopener noreferrer"
+                 class="px-5 py-2.5 rounded-full c-border c-soft text-xs font-bold c-fg hover:border-[#FF4D1C]">YouTube Channel &nearr;</a>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl c-card c-border space-y-2 text-xs">
+            <span class="font-reel text-[10px] uppercase tracking-widest c-amber font-bold">Registered Corporate Office (ROC Hyderabad)</span>
+            <p class="c-fg font-semibold">Crazy Ants Productions LLP (LLPIN: ABA-7690)</p>
+            <p class="c-muted">6-3-1099/1100/6/A, Millenium Colony, Somajiguda, Hyderabad, Telangana 500082</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 rounded-3xl overflow-hidden c-border shadow-xl h-[410px]">
+          <iframe title="Crazy Ants Productions Studio Location — Sagar Society, Banjara Hills, Hyderabad" width="100%" height="100%" style="border:0;" loading="lazy"
+                  src="https://maps.google.com/maps?q=Sagar+Society,+Sri+Nagar+Colony,+Banjara+Hills,+Hyderabad,+Telangana+500034&t=m&z=15&ie=UTF8&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="c-border-t bg-[#050507] text-zinc-400">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div>
+        <div class="font-cinema font-extrabold text-white text-base">CRAZY ANTS PRODUCTIONS</div>
+        <p class="mt-1">Sagar Society, Banjara Hills &amp; Somajiguda, Hyderabad · Founded by Rakesh Varre</p>
+      </div>
+      <div class="font-reel text-[11px] flex flex-wrap gap-4">
+        <button type="button" data-page="films" class="hover:text-white">Films</button>
+        <button type="button" data-page="screening" class="hover:text-white">Trailers</button>
+        <button type="button" data-page="pitch" class="hover:text-[#FF4D1C]">Pitch Script</button>
+        <span>&copy; 2026 Crazy Ants Productions LLP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALS: WIDESCREEN VIDEO THEATRE, FILM DOSSIER & MOBILE MENU
+       ======================================================================== -->
+  <div id="video-modal" class="modal-layer bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl rounded-3xl bg-[#0D0D10] border border-white/15 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 flex items-center justify-between gap-4 border-b border-white/10 text-white">
+        <div class="min-w-0">
+          <span class="font-reel text-[10px] uppercase tracking-widest text-[#FF4D1C] font-bold">Crazy Ants Screening Room</span>
+          <h3 id="vm-title" class="font-cinema font-bold text-base sm:text-lg truncate">Official Trailer</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="vm-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#FF4D1C] text-white text-[11px] font-bold">Watch on YouTube &nearr;</a>
+          <button id="btn-close-video" type="button" class="w-9 h-9 rounded-full border border-white/25 text-white font-bold">&times;</button>
+        </div>
+      </div>
+      <div class="aspect-video w-full bg-black">
+        <iframe id="vm-iframe" title="Crazy Ants Productions Official Video" class="w-full h-full" src="" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="film-modal" class="modal-layer bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl c-card c-border shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between gap-4 pb-4 c-border-b">
+        <div>
+          <span id="fm-meta" class="font-reel text-[10px] uppercase tracking-widest c-vermilion font-bold">FEATURE FILM</span>
+          <h3 id="fm-title" class="font-cinema font-extrabold text-3xl c-fg mt-1">Film Title</h3>
+        </div>
+        <button id="btn-close-film" type="button" class="w-9 h-9 rounded-full c-border c-soft c-fg font-bold">&times;</button>
+      </div>
+      <img id="fm-img" src="" alt="" class="w-full aspect-video object-cover rounded-2xl c-border" />
+      <p id="fm-synopsis" class="text-sm c-muted leading-relaxed"></p>
+      <div id="fm-credits" class="grid sm:grid-cols-2 gap-3 text-xs"></div>
+      <div class="pt-2 flex flex-wrap gap-3">
+        <button id="btn-fm-trailer" type="button" class="px-6 py-3 rounded-full bg-[#FF4D1C] text-white text-xs font-bold uppercase tracking-wider">
+          &#9654; Watch Official Trailer
+        </button>
+        <span id="fm-ott" class="px-4 py-3 rounded-full c-soft c-border font-reel text-xs font-bold c-amber"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="modal-layer bg-[#08080A]/95 backdrop-blur-xl p-6 sm:p-10 flex flex-col justify-between text-white">
+    <div class="flex items-center justify-between">
+      <span class="font-cinema font-extrabold text-xl text-[#FF4D1C]">CRAZY ANTS</span>
+      <button id="btn-close-mobile" type="button" class="px-4 py-1.5 rounded-full border border-white/25 text-xs uppercase">Close &times;</button>
+    </div>
+    <nav class="space-y-3 my-auto">
+      <button type="button" data-page="home" class="block font-cinema font-bold text-3xl hover:text-[#FF4D1C]">01 · Studio</button>
+      <button type="button" data-page="films" class="block font-cinema font-bold text-3xl hover:text-[#FF4D1C]">02 · Films Slate</button>
+      <button type="button" data-page="screening" class="block font-cinema font-bold text-3xl hover:text-[#FF4D1C]">03 · Screening Room</button>
+      <button type="button" data-page="founder" class="block font-cinema font-bold text-3xl hover:text-[#FF4D1C]">04 · Founder &amp; Craft</button>
+      <button type="button" data-page="pitch" class="block font-cinema font-bold text-3xl text-[#F5B82E]">05 · Pitch &amp; Casting</button>
+      <button type="button" data-page="contact" class="block font-cinema font-bold text-3xl hover:text-[#FF4D1C]">06 · Contact</button>
+    </nav>
+    <p class="font-reel text-xs text-zinc-400">Sagar Society, Banjara Hills · +91 98664 43800</p>
+  </div>
+
+  <!-- ========================================================================
+       COMPLETE APPLICATION SCRIPT
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* 1. VERIFIED FILM SLATE & OFFICIAL YOUTUBE ARCHIVE */
+      const films = [
+        {
+          id: 'maya-lady',
+          year: '2026',
+          cat: '2026',
+          title: 'MAYA LADY',
+          kicker: 'LATEST THEATRICAL RELEASE · NOV 13, 2026',
+          tagline: 'A Unique & Twisted Love Story — Starring Rakesh Varre & Madhumita Sarcar',
+          genre: 'Romantic Family Drama · 2h 08m',
+          ott: 'Theatrical Release (Nov 13, 2026)',
+          trailerId: '_TsghhNlKsc',
+          views: '4.26M+ Trailer Views',
+          img: 'https://img.youtube.com/vi/_TsghhNlKsc/hqdefault.jpg',
+          synopsis: 'Krish (Rakesh Varre), a self-defence trainer, falls for Asha (Madhumita Sarcar) during a court case — only to discover an unexpected twist connecting Asha and Roopa. Blending Satya\'s sharp humour with emotional drama and Vishal Chandrashekhar\'s music.',
+          credits: [
+            ['Director & Writer', 'Prasankar'],
+            ['Lead Cast', 'Rakesh Varre, Madhumita Sarcar, Satya, Indraja, Suresh'],
+            ['Music Director', 'Vishal Chandrashekhar (Sony Music South)'],
+            ['DOP & Editor', 'Yedhu Radhakrishnan · Raviteja Girijala'],
+            ['Producers', 'Rakesh Varre · Co-Prod: Varun Bora, Vijithendra Bommagouni'],
+            ['Presented By', 'V. D. Jagan Mohan Rao']
+          ]
+        },
+        {
+          id: 'pekamedalu',
+          year: '2024',
+          cat: 'OTT',
+          title: 'PEKAMEDALU',
+          kicker: 'IMDb 8.4/10 ACCLAIMED HIT · PRIME VIDEO & JIOTV',
+          tagline: 'Gritty Heartland Comedy-Drama — Starring Vinoth Kishan & Anoosha Krishna',
+          genre: 'Gritty Drama · Comedy · 1h 57m',
+          ott: 'Streaming on Prime Video & JioTV',
+          trailerId: '1G82G4Hw2EU',
+          views: '2.72M+ Trailer Views',
+          img: 'https://img.youtube.com/vi/1G82G4Hw2EU/hqdefault.jpg',
+          synopsis: 'A grounded, critically acclaimed portrait of a young married couple navigating an ideological divide: Varalaxmi values steady dignity, while her jobless husband Laxman chases shortcuts toward entrepreneurial dreams.',
+          credits: [
+            ['Director', 'Neelagiri Mamilla'],
+            ['Lead Cast', 'Vinoth Kishan, Anoosha Krishna, Rethika Srinivas, Muralidhar Goud'],
+            ['Producer', 'Rakesh Varre (Crazy Ants Productions)'],
+            ['Music Label', 'Sony Music South'],
+            ['IMDb Rating', '8.4 / 10 Audience & Critical Acclaim'],
+            ['OTT Platforms', 'Amazon Prime Video & JioTV']
+          ]
+        },
+        {
+          id: 'evvarikee-cheppoddu',
+          year: '2019',
+          cat: 'OTT',
+          title: 'EVVARIKEE CHEPPODDU',
+          kicker: 'CULT DEBUT HIT · NDTV TOP 15 TELUGU GEMS ON NETFLIX',
+          tagline: '"Me Caste Enti?" — Fresh Social Satire & Romantic Drama',
+          genre: 'Romantic Drama · Satire · 2h 13m',
+          ott: 'Streaming Worldwide on Netflix',
+          trailerId: 'nRiBXtKXFU4',
+          views: '1.18M+ 4K Trailer Views',
+          img: 'https://img.youtube.com/vi/nRiBXtKXFU4/hqdefault.jpg',
+          synopsis: 'Hari (Rakesh Varre) and Harathi (Gargeyi Yellapragada) fall deeply in love — until her father\'s obsession with caste stands in the way. Praised by The Times of India as "a surprising, breath of fresh air" and featured among NDTV\'s 15 Telugu Gems on Netflix.',
+          credits: [
+            ['Director', 'Basava Shanker (Debut)'],
+            ['Lead Cast', 'Rakesh Varre, Gargeyi Yellapragada, Vamsi Raj Nekkanti'],
+            ['Music Director', 'Sankar Sharma · Lyrics: Vasu Valaboju (Aditya Music)'],
+            ['DOP & Sound', 'Vijay J Anand · M. R. Rajakrishnan'],
+            ['Producer', 'Rakesh Varre (Crazy Ants Productions)'],
+            ['Streaming', 'Netflix (India & International)']
+          ]
+        }
+      ];
+
+      const screeningVideos = [
+        { id: '_TsghhNlKsc', film: 'Maya Lady', tag: 'Official Trailer · 4.26M+ Views', channel: 'Sony Music South', title: 'Maya Lady — Official Theatrical Trailer (Telugu)' },
+        { id: 'FAy_Qj-Dtno', film: 'Maya Lady', tag: 'Official Teaser · 339K+ Views', channel: 'Crazy Ants Productions', title: 'Maya Lady — Official Teaser | Rakesh Varre, Madhumita' },
+        { id: 'QsFrL15rIqw', film: 'Maya Lady', tag: 'Official Glimpse · 112K+ Views', channel: 'Crazy Ants Productions', title: 'Maya Lady — Official First Glimpse | Vishal Chandrashekhar' },
+        { id: '1CtD183UCDI', film: 'Maya Lady', tag: 'Fun Promo · 124K+ Views', channel: 'Crazy Ants Productions', title: 'Maya Lady — Producer vs Actor Special Promo' },
+        { id: '1G82G4Hw2EU', film: 'Pekamedalu', tag: 'Official Trailer · 2.72M+ Views', channel: 'Sony Music South', title: 'Pekamedalu — Official Trailer | Vinoth Kishan, Anoosha Krishna' },
+        { id: 'GiyVj08lvFk', film: 'Pekamedalu', tag: 'Official Teaser · 2.14M+ Views', channel: 'Sony Music South', title: 'Pekamedalu — Official Teaser | Crazy Ants Productions' },
+        { id: 'nRiBXtKXFU4', film: 'Evvarikee Cheppoddu', tag: '4K Trailer · 1.18M+ Views', channel: 'Aditya Music', title: 'Evvarikee Cheppoddu — 4K Theatrical Trailer' },
+        { id: 'SLESLcPHlFU', film: 'Evvarikee Cheppoddu', tag: 'Full Jukebox', channel: 'Aditya Music', title: 'Evvarikee Cheppoddu — Full Songs Jukebox | Sankar Sharma' }
+      ];
+
+      /* 2. INSTANT 6-PAGE ROUTER & GLIDING NAV PILL */
+      const views = document.querySelectorAll('[data-page-view]');
+      const navTabs = document.querySelectorAll('#primary-nav .nav-tab');
+      const navPill = document.getElementById('nav-pill');
+      const reelWipe = document.getElementById('reel-wipe');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      function movePill(el) {
+        if (!navPill || !el) return;
+        navPill.style.width = `${el.offsetWidth}px`;
+        navPill.style.transform = `translate3d(${el.offsetLeft}px, -50%, 0)`;
+        navPill.style.opacity = '1';
+      }
+      navTabs.forEach((b) => b.addEventListener('mouseenter', () => movePill(b)));
+      document.getElementById('primary-nav')?.addEventListener('mouseleave', () => {
+        movePill(document.querySelector('#primary-nav .nav-tab.is-active'));
+      });
+      setTimeout(() => movePill(document.querySelector('#primary-nav .nav-tab.is-active')), 120);
+
+      function switchPage(id) {
+        const target = document.querySelector(`[data-page-view="${id}"]`);
+        if (!target) return;
+        views.forEach((v) => v.classList.remove('view-active'));
+        void target.offsetWidth;
+        target.classList.add('view-active');
+
+        let activeTab = null;
+        navTabs.forEach((b) => {
+          const match = b.getAttribute('data-page') === id;
+          b.classList.toggle('is-active', match);
+          if (match) activeTab = b;
+        });
+        movePill(activeTab);
+
+        if (reelWipe) {
+          reelWipe.classList.remove('is-wiping');
+          void reelWipe.offsetWidth;
+          reelWipe.classList.add('is-wiping');
+        }
+        mobileMenu?.classList.remove('is-open');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (id === 'home') animateKpis();
+      }
+      document.querySelectorAll('[data-page]').forEach((b) => {
+        b.addEventListener('click', () => switchPage(b.getAttribute('data-page')));
+      });
+
+      document.getElementById('btn-theme')?.addEventListener('click', () => {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        const lbl = document.getElementById('theme-lbl');
+        if (lbl) lbl.textContent = next === 'dark' ? 'Script Ivory' : 'Cinema Noir';
+      });
+      document.getElementById('btn-mobile-menu')?.addEventListener('click', () => mobileMenu?.classList.add('is-open'));
+      document.getElementById('btn-close-mobile')?.addEventListener('click', () => mobileMenu?.classList.remove('is-open'));
+
+      /* 3. HERO 3-FILM REEL SWITCHER & KPI ANIMATION */
+      let activeHeroIdx = 0;
+      let heroTimer = null;
+      const heroSelector = document.getElementById('hero-reel-selector');
+
+      function setHeroFilm(idx) {
+        activeHeroIdx = (idx + films.length) % films.length;
+        const f = films[activeHeroIdx];
+        document.getElementById('hero-kicker').textContent = f.kicker;
+        document.getElementById('hero-title').textContent = f.title;
+        document.getElementById('hero-tagline').textContent = f.tagline;
+        document.getElementById('hero-synopsis').textContent = f.synopsis;
+        document.getElementById('hero-reel-count').textContent = `0${activeHeroIdx + 1} / 0${films.length}`;
+
+        const still = document.getElementById('hero-still');
+        if (still) {
+          still.style.opacity = '0.15';
+          setTimeout(() => {
+            still.src = `https://img.youtube.com/vi/${f.trailerId}/maxresdefault.jpg`;
+            still.onerror = () => { still.onerror = null; still.src = f.img; };
+            still.style.opacity = '0.40';
+          }, 160);
+        }
+
+        if (heroSelector) {
+          heroSelector.innerHTML = films.map((item, i) => `
+            <button type="button" data-hidx="${i}" class="w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 ${
+              i === activeHeroIdx ? 'bg-white/15 border-[#FF4D1C] shadow-lg' : 'bg-white/[0.04] border-white/10 hover:bg-white/10'
+            }">
+              <img src="${item.img}" alt="${item.title}" class="w-20 h-12 rounded-xl object-cover shrink-0" />
+              <div class="min-w-0">
+                <div class="font-reel text-[10px] ${i === activeHeroIdx ? 'text-[#F5B82E]' : 'text-zinc-400'} font-bold">${item.year} · ${item.views}</div>
+                <div class="font-cinema font-bold text-sm text-white truncate">${item.title}</div>
+              </div>
+            </button>
+          `).join('');
+          heroSelector.querySelectorAll('button').forEach((b) => {
+            b.addEventListener('click', () => setHeroFilm(Number(b.getAttribute('data-hidx'))));
+          });
+        }
+
+        clearTimeout(heroTimer);
+        heroTimer = setTimeout(() => setHeroFilm(activeHeroIdx + 1), 7500);
+      }
+      document.getElementById('btn-hero-trailer')?.addEventListener('click', () => {
+        const f = films[activeHeroIdx];
+        openVideoModal(f.trailerId, `${f.title} — Official Trailer`);
+      });
+      setHeroFilm(0);
+
+      function animateKpis() {
+        document.querySelectorAll('.kpi-num').forEach((el) => {
+          const target = Number(el.getAttribute('data-target') || 0);
+          const dec = Number(el.getAttribute('data-dec') || 0);
+          const start = performance.now();
+          (function step(now) {
+            const t = Math.max(0, Math.min(1, (now - start) / 900));
+            const val = (1 - Math.pow(1 - t, 3)) * target;
+            el.textContent = dec > 0 ? val.toFixed(dec) : String(Math.round(val));
+            if (t < 1) requestAnimationFrame(step);
+          })(start);
+        });
+      }
+      animateKpis();
+
+      /* 4. FILMS SLATE & FILM DOSSIER MODAL */
+      const filmsGrid = document.getElementById('films-grid');
+      const filmModal = document.getElementById('film-modal');
+      let modalFilm = null;
+
+      function openFilmModal(f) {
+        if (!f || !filmModal) return;
+        modalFilm = f;
+        document.getElementById('fm-meta').textContent = `${f.year} · ${f.genre}`;
+        document.getElementById('fm-title').textContent = f.title;
+        document.getElementById('fm-img').src = f.img;
+        document.getElementById('fm-synopsis').textContent = f.synopsis;
+        document.getElementById('fm-ott').textContent = f.ott;
+        document.getElementById('fm-credits').innerHTML = f.credits.map(([k, v]) => `
+          <div class="p-3 rounded-xl c-soft"><div class="font-reel text-[9.5px] uppercase c-muted">${k}</div><div class="font-bold c-fg mt-0.5">${v}</div></div>
+        `).join('');
+        filmModal.classList.add('is-open');
+      }
+
+      document.getElementById('btn-fm-trailer')?.addEventListener('click', () => {
+        if (modalFilm) {
+          filmModal?.classList.remove('is-open');
+          openVideoModal(modalFilm.trailerId, `${modalFilm.title} — Official Trailer`);
+        }
+      });
+      document.getElementById('btn-close-film')?.addEventListener('click', () => filmModal?.classList.remove('is-open'));
+      filmModal?.addEventListener('click', (e) => { if (e.target === filmModal) filmModal.classList.remove('is-open'); });
+
+      function renderFilms(cat) {
+        const list = cat === 'All' ? films : films.filter((f) => f.cat === cat);
+        if (!filmsGrid) return;
+        filmsGrid.innerHTML = list.map((f) => `
+          <article class="hover-cut rounded-3xl overflow-hidden c-card c-border flex flex-col justify-between">
+            <div class="relative overflow-hidden bg-black group cursor-pointer play-film-btn" data-fid="${f.id}">
+              <img src="${f.img}" alt="${f.title}" loading="lazy" class="w-full aspect-video object-cover transition duration-500 group-hover:scale-105 opacity-90" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FF4D1C] text-white font-reel text-[10px] font-bold">${f.year}</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-[#F5B82E] font-reel text-[10px] font-bold">${f.views}</span>
+            </div>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <div class="font-reel text-[10px] uppercase tracking-wider c-amber font-bold">${f.genre}</div>
+                <h3 class="font-cinema font-extrabold text-2xl c-fg">${f.title}</h3>
+                <p class="text-xs c-muted leading-relaxed">${f.synopsis}</p>
+              </div>
+              <div class="pt-3 c-border-t flex items-center gap-2">
+                <button type="button" data-open-film="${f.id}" class="open-film-btn flex-1 py-2.5 rounded-full c-border c-soft text-xs font-bold c-fg hover:bg-[#FF4D1C] hover:text-white transition">
+                  Full Credits &rarr;
+                </button>
+                <button type="button" data-play-vid="${f.trailerId}" data-vid-title="${f.title} — Official Trailer" class="play-vid-btn px-4 py-2.5 rounded-full bg-[#FF4D1C] text-white text-xs font-bold">
+                  &#9654; Trailer
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        filmsGrid.querySelectorAll('.open-film-btn, .play-film-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-open-film') || btn.getAttribute('data-fid');
+            openFilmModal(films.find((x) => x.id === id));
+          });
+        });
+        bindVideoTriggers();
+      }
+
+      document.querySelectorAll('.film-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.film-filter-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'film-filter-btn px-4 py-1.5 rounded-full bg-[#FF4D1C] text-white'
+              : 'film-filter-btn px-4 py-1.5 rounded-full c-muted hover:c-fg';
+          });
+          renderFilms(btn.getAttribute('data-fcat') || 'All');
+        });
+      });
+
+      /* 5. SCREENING ROOM & VIDEO THEATRE MODAL */
+      const videoModal = document.getElementById('video-modal');
+      const vmIframe = document.getElementById('vm-iframe');
+      const vmTitle = document.getElementById('vm-title');
+      const vmYtLink = document.getElementById('vm-yt-link');
+
+      function openVideoModal(id, title) {
+        if (!videoModal || !vmIframe) return;
+        if (vmTitle) vmTitle.textContent = title;
+        if (vmYtLink) vmYtLink.href = `https://www.youtube.com/watch?v=${id}`;
+        vmIframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        videoModal.classList.add('is-open');
+      }
+      function closeVideoModal() {
+        videoModal?.classList.remove('is-open');
+        if (vmIframe) vmIframe.src = '';
+      }
+      document.getElementById('btn-close-video')?.addEventListener('click', closeVideoModal);
+      videoModal?.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
+
+      const screeningGrid = document.getElementById('screening-grid');
+      function renderScreening(filmName) {
+        const list = filmName === 'All' ? screeningVideos : screeningVideos.filter((v) => v.film === filmName);
+        if (!screeningGrid) return;
+        screeningGrid.innerHTML = list.map((v) => `
+          <article data-play-vid="${v.id}" data-vid-title="${v.title.replace(/"/g, '&quot;')}"
+                   class="play-vid-btn hover-cut cursor-pointer rounded-2xl overflow-hidden c-card c-border group">
+            <div class="relative overflow-hidden bg-black">
+              <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy"
+                   class="w-full aspect-video object-cover transition duration-500 group-hover:scale-105 opacity-90" />
+              <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <span class="w-12 h-12 rounded-full bg-[#FF4D1C] text-white flex items-center justify-center text-lg shadow-xl transition-transform group-hover:scale-110">&#9654;</span>
+              </div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/80 text-[#F5B82E] font-reel text-[9.5px] font-bold">${v.tag}</span>
+            </div>
+            <div class="p-4 space-y-1">
+              <div class="font-reel text-[9.5px] uppercase c-vermilion font-bold">${v.film} · ${v.channel}</div>
+              <h4 class="font-cinema font-bold text-sm c-fg leading-snug">${v.title}</h4>
+            </div>
+          </article>
+        `).join('');
+        bindVideoTriggers();
+      }
+
+      function bindVideoTriggers() {
+        document.querySelectorAll('.play-vid-btn').forEach((el) => {
+          if (el.dataset.vbound) return;
+          el.dataset.vbound = '1';
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openVideoModal(el.getAttribute('data-play-vid'), el.getAttribute('data-vid-title'));
+          });
+        });
+      }
+
+      document.querySelectorAll('.vid-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.vid-filter-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'vid-filter-btn px-3.5 py-1.5 rounded-full bg-[#FF4D1C] text-white'
+              : 'vid-filter-btn px-3.5 py-1.5 rounded-full c-muted hover:c-fg';
+          });
+          renderScreening(btn.getAttribute('data-vfilm') || 'All');
+        });
+      });
+
+      renderFilms('All');
+      renderScreening('All');
+
+      /* 6. PITCH & CASTING TABS */
+      const pitchFeedback = document.getElementById('pitch-feedback');
+      document.querySelectorAll('.pitch-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-ptab');
+          document.querySelectorAll('.pitch-tab-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'pitch-tab-btn px-4 py-2 rounded-full bg-[#FF4D1C] text-white'
+              : 'pitch-tab-btn px-4 py-2 rounded-full c-muted hover:c-fg';
+          });
+          document.querySelectorAll('.pitch-panel').forEach((p) => {
+            p.classList.toggle('hidden', p.getAttribute('data-ppanel') !== target);
+          });
+          pitchFeedback?.classList.add('hidden');
+        });
+      });
+
+      document.querySelectorAll('.pitch-panel').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const ref = `CAP-${Math.floor(100000 + Math.random() * 900000)}`;
+          if (pitchFeedback) {
+            pitchFeedback.textContent = `Received by Crazy Ants Story & Casting Desk (Ref: ${ref}). Our Banjara Hills creative team reviews submissions weekly.`;
+            pitchFeedback.classList.remove('hidden');
+          }
+          form.reset();
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeVideoModal();
+          filmModal?.classList.remove('is-open');
+          mobileMenu?.classList.remove('is-open');
+        }
+      });
+      window.addEventListener('resize', () => movePill(document.querySelector('#primary-nav .nav-tab.is-active')));
+    });
+  </script>
+</body>
+</html>
